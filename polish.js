@@ -1,4 +1,4 @@
-// The small things that make a page feel made: a loader that counts, words that arrive, and a cursor that says what a click will do.
+// The small things that make a page feel made: a line that fills while the page opens, words that arrive, and a cursor that says what a click will do.
 (() => {
   'use strict';
   const root = document.documentElement;
@@ -6,10 +6,10 @@
 
   /* ---------- the loader ---------- */
   const loader = document.getElementById('loader');
-  const bar = loader && loader.querySelector('.ld-bar i'), pct = loader && loader.querySelector('.ld-pct');
+  const bar = loader && loader.querySelector('.ld-line b');
   const t0 = performance.now();
   let shown = 0, done = false, fake = null;
-  const paint = (p) => { shown = Math.max(shown, Math.min(p, 1)); if (bar) bar.style.transform = `scaleX(${shown.toFixed(3)})`; if (pct) pct.textContent = Math.round(shown * 100) + '%'; };
+  const paint = (p) => { shown = Math.max(shown, Math.min(p, 1)); if (bar) bar.style.transform = `scaleY(${shown.toFixed(3)})`; };
   window.__loaderProgress = (p) => { if (fake) { clearInterval(fake); fake = null; } paint(p * 0.92); };
   // from disk there is no count to read; the bar walks on its own until the page says it is ready
   fake = setInterval(() => { if (!done) paint(shown + (0.9 - shown) * 0.06); }, 120);
@@ -18,7 +18,7 @@
     done = true;
     if (fake) clearInterval(fake);
     paint(1);
-    const wait = Math.max(0, 900 - (performance.now() - t0));
+    const wait = reduced ? 0 : Math.max(120, 800 - (performance.now() - t0));
     setTimeout(() => { if (loader) loader.classList.add('gone'); root.classList.add('ready'); setTimeout(() => loader && loader.remove(), 900); }, wait);
   };
   setTimeout(window.__loaderDone, 14000);
@@ -31,14 +31,14 @@
       el.setAttribute('aria-label', el.textContent.trim());
       el.innerHTML = words.map((w, i) => `<span class="w" style="--i:${i}" aria-hidden="true">${w}</span>`).join(' ');
     });
-    document.querySelectorAll('.panel .who, .panel .body, .panel .facts, .panel .acts, .panel .wall, .panel .kiln, .panel .reach, .panel .role, .panel .hint, .panel .levels').forEach((el, i) => { el.classList.add('late'); el.style.setProperty('--d', (i % 4) + ''); });
+    document.querySelectorAll('.panel .who, .panel .body, .panel .facts, .panel .acts, .panel .wall, .panel .earned, .panel .reach, .panel .role, .panel .hint, .panel .levels').forEach((el, i) => { el.classList.add('late'); el.style.setProperty('--d', (i % 4) + ''); });
   }
 
   /* ---------- the cursor ---------- */
   if (!matchMedia('(pointer: fine)').matches || reduced) return;
   const cur = document.createElement('div');
   cur.id = 'cur'; cur.setAttribute('aria-hidden', 'true');
-  cur.innerHTML = '<i></i><b>ping</b>';
+  cur.innerHTML = '<i></i><b>send</b>';
   document.body.appendChild(cur);
   let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y, seen = false;
   const what = (e) => {
@@ -46,7 +46,7 @@
     if (!t || !t.closest) return '';
     if (t.closest('dialog')) return 'none';
     if (t.closest('a, button, [data-open], [data-inspect], [data-inspect-id], [data-hop], input, .hop')) return 'link';
-    if (t.closest('.col, .intro, .wall-hero, .nav, .seek, .catalogue, .foot, .hint')) return 'text';
+    if (t.closest('.col, .intro, .nav, .seek, .catalogue, .foot, .hint')) return 'text';
     if (root.classList.contains('live') && t.closest('.panel, #scene, .chapter, main') && !t.closest('.catalogue')) return 'ping';
     return '';
   };

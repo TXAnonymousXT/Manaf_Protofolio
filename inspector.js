@@ -164,13 +164,13 @@ const Inspector = (() => {
         ['c', 'You did the KraftxLab website too?'],
         ['s', 'I drove the redesign! We rejected the generic templates and built a Three.js interactive workbench full of real 3D electronic components: ESP32 modules, relay boards, capacitors and resistors.'],
       ] },
-    { id: 'portfolio', type: 'project', proto: 'WEB', when: 'live', title: 'Mended (this portfolio)', org: 'txanonymousxt.github.io', host: 'github.io',
+    { id: 'portfolio', type: 'project', proto: 'WEB', when: 'live', title: 'The Signal (this portfolio)', org: 'txanonymousxt.github.io', host: 'github.io',
       status: 'ongoing', tags: ['web', '3d'],
       skills: ['JavaScript', 'WebGL', 'UI/UX'],
-      hl: ['Several iterations: React, Magic Patterns, Webflow, ManafOS and now Mended', 'Logo "The Signal": an M-shaped oscilloscope waveform', 'A porcelain switch, broken and mended, drawn live in the browser; this capture is part of it'],
+      hl: ['Several iterations: React, Magic Patterns, Webflow, ManafOS and now The Signal', 'My logo as a real object, built from its own numbers when the page opens', 'One signal runs through it from the top of the page to the bottom; this capture is part of it'],
       stream: [
         ['c', 'Wait, is this portfolio a project too?'],
-        ['s', 'Of course! It has been through React, Magic Patterns, Webflow and ManafOS versions. The logo is "The Signal", an M-shaped oscilloscope waveform. And everything here is still a packet, including this conversation.'],
+        ['s', 'Of course! It has been through React, Magic Patterns, Webflow and ManafOS versions. Now it is my logo as a real object: a signal comes in at the top, and it has to pass through the M before it reaches the network below. And everything here is still a packet, including this conversation.'],
       ] },
     { id: 'sscp', type: 'cert', proto: 'CERT', when: 'now', title: 'ISC2 SSCP', org: 'ISC2', host: 'isc2',
       status: 'in-progress', tags: ['security', 'cert'],
@@ -314,7 +314,7 @@ const Inspector = (() => {
     if (pnode) { shift(pnode); tree.push(pnode); }
     const bytes = Uint8Array.from(b.a);
     tree.unshift(field(`Frame: ${bytes.length} bytes on wire (${bytes.length * 8} bits), ${bytes.length} bytes captured`, 0, bytes.length, [
-      field('Encapsulation type: Ethernet (1)'), field(`Frame Length: ${bytes.length} bytes`), field('[Coloring Rule Name: Mended]'),
+      field('Encapsulation type: Ethernet (1)'), field(`Frame Length: ${bytes.length} bytes`), field('[Coloring Rule Name: Signal]'),
     ]));
     return { bytes, tree };
   }
@@ -514,7 +514,7 @@ const Inspector = (() => {
       case 'http': {
         const req = ev.dir === 'req', h2 = ev.alpn === 'h2' || ev.alpn === 'h3';
         const lines = req
-          ? (h2 ? [':method: GET', `:path: ${ev.path}`, `:authority: ${host}`, ':scheme: https', `accept: ${ev.app ? 'application/x-mended-item' : '*/*'}`] : [`GET ${ev.path} HTTP/1.1`, `Host: ${host}`, 'Accept: */*'])
+          ? (h2 ? [':method: GET', `:path: ${ev.path}`, `:authority: ${host}`, ':scheme: https', `accept: ${ev.app ? 'application/x-signal-item' : '*/*'}`] : [`GET ${ev.path} HTTP/1.1`, `Host: ${host}`, 'Accept: */*'])
           : (h2 ? [`:status: ${ev.status}`, `content-type: ${ev.type}`, ...(ev.size ? [`content-length: ${ev.size}`] : [])] : [`HTTP/1.1 ${ev.status} OK`, `Content-Type: ${ev.type}`, ...(ev.size ? [`Content-Length: ${ev.size}`] : [])]);
         const gen = [];
         if (!req && ev.dur) gen.push(`[Time since request: ${ev.dur.toFixed(3)} ms]`);
@@ -618,7 +618,7 @@ const Inspector = (() => {
     switch (e.kind) {
       case 'open':
         pushLive({ kind: 'http', dir: 'req', host: 'manaf.local', path: `/apps/${e.app}`, alpn: 'h2', app: appName(e.app) });
-        pushLive({ kind: 'http', dir: 'res', host: 'manaf.local', path: `/apps/${e.app}`, alpn: 'h2', app: appName(e.app), status: 200, type: 'application/x-mended-item', size: e.size || 0, dur: 0.4 + Math.random(), tao: true, t: t0() + 0.4 });
+        pushLive({ kind: 'http', dir: 'res', host: 'manaf.local', path: `/apps/${e.app}`, alpn: 'h2', app: appName(e.app), status: 200, type: 'application/x-signal-item', size: e.size || 0, dur: 0.4 + Math.random(), tao: true, t: t0() + 0.4 });
         break;
       case 'close': pushLive({ kind: 'tcp', flags: 'FIN', host: 'manaf.local', app: appName(e.app) }); break;
       case 'min': pushLive({ kind: 'tcp', flags: 'ACK', host: 'manaf.local', back: true, note: 'zero', app: appName(e.app) }); break;

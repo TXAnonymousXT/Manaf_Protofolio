@@ -39,7 +39,7 @@ const FX = (() => {
     const tag = document.createElement('div');
     tag.className = 'ping-reply';
     tag.innerHTML = `64 bytes from <b>manaf</b>: icmp_seq=${seq} ttl=63 time=<em>${time.toFixed(1)} ms</em>${real ? '' : ' <i>(sim)</i>'}`;
-    tag.style.left = Math.max(8, Math.min(x, innerWidth - 340)) + 'px'; tag.style.top = Math.max(8, y - 18) + 'px';
+    tag.style.left = Math.max(8, Math.min(x, innerWidth - 340)) + 'px'; tag.style.top = Math.max(8, y - 46) + 'px';
     document.body.appendChild(tag);
     setTimeout(() => tag.remove(), 2600);
     Inspector.capture({ kind: 'icmp', dir: 'rep', seq, target: 'manaf', ttl: 63, time, real });
@@ -70,7 +70,7 @@ const APPS = [
   { id: 'projects', name: 'Projects', line: 'From hardware prototypes to full-stack apps' },
   { id: 'skills', name: 'Skills', line: 'A live spectrum of what I work with' },
   { id: 'security', name: 'Security', line: 'Defense in depth' },
-  { id: 'credentials', name: 'Credentials', line: 'Fired, and still in the kiln' },
+  { id: 'credentials', name: 'Credentials', line: 'Certified, and still studying' },
   { id: 'terminal', name: 'Terminal', line: 'Try nmap manaf' },
   { id: 'contact', name: 'Contact', line: 'Email, LinkedIn, GitHub' },
   { id: 'inspector', name: 'Packet Inspector', line: 'Filter my career like Wireshark' },
@@ -234,7 +234,7 @@ function runCmd(c) {
   if (l === 'projects') return PROJECT_LIST().map((p, i) => `${String(i + 1).padStart(2, '0')} ${esc(p.title)} — <span class="t-dim">${esc(p.skills.slice(0, 2).join(', '))}</span>`).join('<br>') + `<br><span class="t-dim">all of them are in the capture: </span><span class="t-hl">tcpdump</span>`;
   if (l === 'contact') return `email     man.abduljabbar@gmail.com<br>linkedin  linkedin.com/in/manaf101<br>github    github.com/txanonymousxt`;
   if (l === 'whoami') return `visitor — guest@manaf (clearance: READ-ONLY)<br><span class="t-dim">the owner is manaf — network-engineer (clearance: FULL)</span>`;
-  if (l === 'neofetch') return `<b>manaf</b>@os<br>OS: ManafOS v6 (Mended)<br>Host: Doha, Qatar · Kernel: network-eng-2025.12<br>Shell: ssh (captured) · GPU: WebGL ${window.NetScene && NetScene.ready ? 'online' : 'offline'}<br>Packets this session: ${Inspector.count()} · CPU: Networking@85%`;
+  if (l === 'neofetch') return `<b>manaf</b>@os<br>OS: ManafOS v7 (The Signal)<br>Host: Doha, Qatar · Kernel: network-eng-2025.12<br>Shell: ssh (captured) · GPU: WebGL ${window.NetScene && NetScene.ready ? 'online' : 'offline'}<br>Packets this session: ${Inspector.count()} · CPU: Networking@85%`;
   if (l === 'uptime') { const s = Math.round(performance.now() / 1000); return `up ${Math.floor(s / 60)}m ${s % 60}s (this session), load: 0.42, 0.31, 0.28`; }
   if (l === 'date') return new Date().toString() + `<br><span class="t-dim">Doha: ${new Date().toLocaleString('en-GB', { timeZone: 'Asia/Qatar' })}</span>`;
   if (l === 'clear') { document.getElementById('t-out').innerHTML = ''; return ''; }
@@ -324,7 +324,7 @@ function mountSkills(el) {
     requestAnimationFrame(frame);
     if (!cv.offsetParent || !W) return;
     const t = FX.reduced ? 99 : (now - start) / 1000;
-    const ink = FX.tok('--ink'), gold = FX.tok('--gold'), faint = FX.tok('--ink-3'), grid = FX.tok('--canvas-grid'), off = FX.tok('--canvas-off');
+    const ink = FX.tok('--ink'), violet = FX.tok('--violet'), faint = FX.tok('--ink-3'), grid = FX.tok('--canvas-grid'), off = FX.tok('--canvas-off');
     g.clearRect(0, 0, W, H);
     const scopeH = Math.round(H * 0.3), top = scopeH + 18, bottom = H - 24, area = bottom - top;
     g.strokeStyle = grid; g.lineWidth = 1;
@@ -336,7 +336,7 @@ function mountSkills(el) {
       const y = mid - A * (0.16 * Math.sin(x * 0.045 - t * 3) + 0.08 * Math.sin(x * 0.13 + t * 1.7) + 1.1 * M((x - px) / 52));
       if (x) g.lineTo(x, y); else g.moveTo(x, y);
     }
-    g.strokeStyle = gold; g.lineWidth = 2; g.stroke();
+    g.strokeStyle = violet; g.lineWidth = 2; g.stroke();
     g.fillStyle = faint; g.font = '9px ui-monospace, Consolas, monospace'; g.fillText('CH1  THE SIGNAL  200mV/div', 8, scopeH - 6);
     const { pad, gap, bw } = geo(), SEG = 20, segH = area / SEG;
     SKILLS.forEach((s, i) => {
@@ -347,13 +347,13 @@ function mountSkills(el) {
       const x = pad + i * (bw + gap), lit = Math.round(lv[i] * SEG), on = hover === i;
       for (let k = 0; k < SEG; k++) {
         const y = bottom - (k + 1) * segH + 1.5;
-        g.fillStyle = k < lit ? (k >= SEG * 0.85 ? gold : ink) : off;
+        g.fillStyle = k < lit ? (k >= SEG * 0.85 ? violet : ink) : off;
         g.globalAlpha = k < lit ? (on ? 1 : 0.7 + 0.3 * (k / SEG)) : 1;
         g.fillRect(x, y, bw, segH - 3);
       }
       g.globalAlpha = 1;
       const py = bottom - pk[i] * area;
-      g.fillStyle = gold; g.fillRect(x, py - 2, bw, 2);
+      g.fillStyle = violet; g.fillRect(x, py - 2, bw, 2);
       g.fillStyle = on ? ink : faint; g.font = `600 ${W < 460 ? 9 : 10}px ui-monospace, Consolas, monospace`; g.textAlign = 'center';
       g.fillText(s.k, x + bw / 2, H - 8);
       g.fillStyle = ink; g.fillText(Math.round(lv[i] * 100) + '%', x + bw / 2, py - 7);
